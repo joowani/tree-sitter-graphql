@@ -53,6 +53,9 @@ log.html
 # Test
 test-*.gql
 
+# Temporary files
+/temp/
+
 # Editor and OS files
 .DS_Store
 .idea/
