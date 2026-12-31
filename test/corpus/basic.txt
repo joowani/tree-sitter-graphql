@@ -362,6 +362,7 @@ type EscapedBlocks {
   """
   field(quotes: String = """a \""" b""", backslash: String = """\\d "\ """): String
   last(empty: String = """""", quote: String = """ "" \"" """): String
+  edges(before: String = """a"\"""b""", after: String = """a \""""""): String
 }
 
 ---
@@ -426,6 +427,19 @@ type EscapedBlocks {
             (name)
             (type (named_type (name)))
             (default_value (value (string_value)))))
+        (type (named_type (name))))
+      (field_definition
+        (name)
+        (arguments_definition
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value))))
+          (comma)
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value)))))
         (type (named_type (name)))))))))))
 
 ===
@@ -464,3 +478,37 @@ extend schema {
     (root_operation_type_definition
       (operation_type)
       (named_type (name))))))))
+
+===
+Unclosed Block String
+:error
+===
+
+"""unclosed \"""
+type Query {
+  id: ID
+}
+
+---
+
+===
+Unclosed Block String After Two Backslashes
+:error
+===
+
+type Query {
+  field(path: String = """\\"""): String
+}
+
+---
+
+===
+Unclosed String
+:error
+===
+
+type Query {
+  field(text: String = "a\b"): String
+}
+
+---

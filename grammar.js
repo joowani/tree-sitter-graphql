@@ -285,9 +285,9 @@ export default grammar({
     string_value: ($) =>
       token(
         choice(
-          // In a block string, `\"""` is the only escape.
-          seq('"""', /("{0,2}([^"]|\\"""))*/, '"""'),
-          seq('"', /([^"\\\n]|\\.)*/, '"')
+          // In a block string, `\"""` is the only escape, so a `\` can't come before the closing quotes.
+          seq('"""', /(("{0,2}\\)*"{0,2}([^"\\]|\\"""))*/, '"""'),
+          seq('"', /([^"\\\r\n]|\\[^\r\n])*/, '"')
         )
       ),
     int_value: ($) => /-?(0|[1-9][0-9]*)/,
