@@ -27,13 +27,18 @@ export default grammar({
         "}"
       ),
     schema_extension: ($) =>
-      seq(
-        "extend",
-        "schema",
-        optional($.directives),
-        "{",
-        $.root_operation_type_definition,
-        "}"
+      prec.right(
+        choice(
+          seq(
+            "extend",
+            "schema",
+            optional($.directives),
+            "{",
+            repeat1($.root_operation_type_definition),
+            "}"
+          ),
+          seq("extend", "schema", $.directives)
+        )
       ),
     type_extension: ($) =>
       choice(
@@ -280,8 +285,9 @@ export default grammar({
     string_value: ($) =>
       token(
         choice(
-          seq('"""', /([^"]|\n|""?[^"])*/, '"""'),
-          seq('"', /[^"\\\n]*/, '"')
+          // In a block string, `\"""` is the only escape.
+          seq('"""', /("{0,2}([^"]|\\"""))*/, '"""'),
+          seq('"', /([^"\\\n]|\\.)*/, '"')
         )
       ),
     int_value: ($) => /-?(0|[1-9][0-9]*)/,

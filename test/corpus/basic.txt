@@ -345,3 +345,122 @@ query Example {
         (name)
         (arguments (argument (name) (value (string_value)))))))))))
   (comment))
+
+===
+String Escapes
+===
+
+type Escaped {
+  "Say \"hi\""
+  split(separator: String = "\n", path: String = "C:\\"): String
+  unicode(dash: String = "\u2014", emoji: String = "\u{1F600}"): String
+}
+
+type EscapedBlocks {
+  """
+  Ends with \""" and goes on, with a \d and a \" in it
+  """
+  field(quotes: String = """a \""" b""", backslash: String = """\\d "\ """): String
+  last(empty: String = """""", quote: String = """ "" \"" """): String
+}
+
+---
+
+(source_file (document
+  (definition (type_system_definition (type_definition (object_type_definition
+    (name)
+    (fields_definition
+      (field_definition
+        (description (string_value))
+        (name)
+        (arguments_definition
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value))))
+          (comma)
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value)))))
+        (type (named_type (name))))
+      (field_definition
+        (name)
+        (arguments_definition
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value))))
+          (comma)
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value)))))
+        (type (named_type (name)))))))))
+  (definition (type_system_definition (type_definition (object_type_definition
+    (name)
+    (fields_definition
+      (field_definition
+        (description (string_value))
+        (name)
+        (arguments_definition
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value))))
+          (comma)
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value)))))
+        (type (named_type (name))))
+      (field_definition
+        (name)
+        (arguments_definition
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value))))
+          (comma)
+          (input_value_definition
+            (name)
+            (type (named_type (name)))
+            (default_value (value (string_value)))))
+        (type (named_type (name)))))))))))
+
+===
+Schema Extension
+===
+
+extend schema @link(url: "https://example.com") @auth
+
+extend schema @auth {
+  query: MyQueryType
+  mutation: MyMutationType
+}
+
+extend schema {
+  subscription: MySubscriptionType
+}
+
+---
+
+(source_file (document
+  (definition (type_system_extension (schema_extension
+    (directives
+      (directive
+        (name)
+        (arguments (argument (name) (value (string_value)))))
+      (directive (name))))))
+  (definition (type_system_extension (schema_extension
+    (directives (directive (name)))
+    (root_operation_type_definition
+      (operation_type)
+      (named_type (name)))
+    (root_operation_type_definition
+      (operation_type)
+      (named_type (name))))))
+  (definition (type_system_extension (schema_extension
+    (root_operation_type_definition
+      (operation_type)
+      (named_type (name))))))))
