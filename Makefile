@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-graphql
 HOMEPAGE_URL := https://github.com/joowani/tree-sitter-graphql
-VERSION := 0.3.0
+VERSION := 0.3.1
 DESCRIPTION := GraphQL grammar for tree-sitter
 
 # repository

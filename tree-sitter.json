@@ -16,7 +16,7 @@
     }
   ],
   "metadata": {
-    "version": "0.3.0",
+    "version": "0.3.1",
     "license": "MIT",
     "description": "GraphQL grammar for tree-sitter",
     "authors": [

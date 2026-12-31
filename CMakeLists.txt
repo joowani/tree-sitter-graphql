@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-graphql
-        VERSION "0.3.0"
+        VERSION "0.3.1"
         DESCRIPTION "GraphQL grammar for tree-sitter"
         HOMEPAGE_URL "https://github.com/joowani/tree-sitter-graphql"
         LANGUAGES C)
